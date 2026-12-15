@@ -283,7 +283,7 @@ def build_cover():
 
     narration = (
         "France, present day. One founder, two partners, no investors. He forges a Discord RPG "
-        "played on 15,000 servers, builds analytics that speak eleven frameworks, and runs every "
+        "played on 15,000 servers, builds cookieless analytics with SDKs for nine frameworks, and runs every "
         "service on machines he hardens himself."
     )
     cap_size = 17.5
@@ -421,7 +421,7 @@ CHAPTERS = [
     ("takt", "Takt", "Privacy-friendly, self-hosted analytics", "TICK TICK", "col-takt.jpg"),
     ("naht", "Naht", "Conflict-safe FS sync for Roblox Studio", "SNIP!", "col-naht.jpg"),
     ("enderbot", "EnderBot", "A full RPG inside Discord", "CLANG!", "col-ender.jpg"),
-    ("herrscher", "Herrscher", "Discord to AI agents, one worktree per session", "ZAP!", None),
+    ("herrscher", "Herrscher", "Chat to AI agents, one worktree per session", "ZAP!", None),
     ("ganyu", "Ganyu", "Discord bot: economy, levels, gacha", "PING!", "col-ganyu.jpg"),
     ("neublox", "Neublox", "MCP hub between AI and creation tools", "BZZT!", None),
     ("karamon", "Karamon", "Cobblemon server with its own launcher", "CRACK!", "col-karamon.jpg"),
@@ -456,18 +456,20 @@ def build_chapter(index, slug, name, desc, sound, image):
 
 SIDE_STORIES = [
     ("naht", "Bidirectional, conflict-safe sync between your filesystem and Roblox Studio.", ["rust"]),
-    ("herrscher", "Self-hosted daemon bridging Discord to AI agents, one git worktree per session.", ["go"]),
+    ("herrscher", "Self-hosted daemon bridging Discord and Telegram to AI agents, one worktree per session.", ["go"]),
     ("dctl", "Pure, dependency-free Discord client library.", ["go"]),
-    ("takt-*", "Takt SDKs for React, Vue, Svelte, Solid, Angular, Astro, Laravel, Symfony, WordPress and MCP.", ["typescript", "php"]),
+    ("takt-*", "Takt SDKs for React, Vue, Svelte, Solid, Angular, Astro, Laravel, Symfony and WordPress.", ["typescript", "php"]),
     ("enderbot-sdk", "Typed client and CLI for the EnderBot wiki API, zero dependencies.", ["typescript"]),
-    ("cryptobar", "Crypto prices for Quickshell, Waybar and the terminal, no API key.", ["rust"]),
+    ("cryptobar", "Crypto prices and read-only wallets for Quickshell, Waybar and the terminal, no API key.", ["rust"]),
+    ("imagebank", "Image bank for generated art: content-addressed blobs, SQLite index, HTTP API, MCP and CLI.", ["rust"]),
     ("promethee-linux", "Promethee, packaged and patched for Linux.", ["javascript"]),
 ]
 
 
 def build_side_stories():
     top = TOP + 52 + GUT
-    cols, rows = 2, 4
+    cols = 2
+    rows = (len(SIDE_STORIES) + 1 + cols - 1) // cols
     cw = (CW - GUT) / cols
     ch = 132
     h = int(top + rows * ch + (rows - 1) * GUT + TOP)
@@ -492,14 +494,17 @@ def build_side_stories():
         for j, line in enumerate(lines):
             body += text(tx, y + 84 + j * 23, line, "cm", 18, INK_SOFT)
         assert anton.width(name.upper(), 32, 0.6) < ix - tx - 10, name
-    x = EDGE + cw + GUT
-    y = top + 3 * (ch + GUT)
-    body += f'<clipPath id="more"><rect x="{x}" y="{y}" width="{cw}" height="{ch}"/></clipPath>'
-    body += f'<g clip-path="url(#more)"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{INK}"/>'
-    body += speedlines(x + cw / 2, y + ch / 2, 40, 420, 70, PAPER, 0.25) + "</g>" + panel_frame(x, y, cw, ch)
-    body += icon("github", x + 40, y + ch / 2 - 26, 52, PAPER)
-    body += text(x + 116, y + 62, "MORE ON GITHUB", "an", 36, PAPER, spacing=1)
-    body += text(x + 118, y + 92, "GITHUB.COM/AKAYASHUU", "mo", 14, GOLD, spacing=2)
+    slot = len(SIDE_STORIES) % cols
+    x = EDGE + slot * (cw + GUT)
+    y = top + (len(SIDE_STORIES) // cols) * (ch + GUT)
+    mw = CW if slot == 0 else cw
+    gx = x + (mw - cw) / 2
+    body += f'<clipPath id="more"><rect x="{x}" y="{y}" width="{mw}" height="{ch}"/></clipPath>'
+    body += f'<g clip-path="url(#more)"><rect x="{x}" y="{y}" width="{mw}" height="{ch}" fill="{INK}"/>'
+    body += speedlines(x + mw / 2, y + ch / 2, 40, 720, 110, PAPER, 0.25) + "</g>" + panel_frame(x, y, mw, ch)
+    body += icon("github", gx + 40, y + ch / 2 - 26, 52, PAPER)
+    body += text(gx + 116, y + 62, "MORE ON GITHUB", "an", 36, PAPER, spacing=1)
+    body += text(gx + 118, y + 92, "GITHUB.COM/AKAYASHUU", "mo", 14, GOLD, spacing=2)
     (OUT / "side-stories.svg").write_text(svg(W, h, body, ["Anton", "Bangers", "Comic", "Mono"], "Side stories: open source projects"))
 
 
@@ -591,7 +596,7 @@ def linkedin_mark(x, y, size):
 CONTACTS = [
     ("vskstudio", "STUDIO", "VSKSTUDIO.FR", lambda x, y, s: globe(x, y, s)),
     ("portfolio", "PORTFOLIO", "SAUVAGEL.XYZ", portfolio_mark),
-    ("x", "X", "@AKAYASHUU", lambda x, y, s: icon("x", x, y, s)),
+    ("x", "X", "@AKAYASHUUU", lambda x, y, s: icon("x", x, y, s)),
     ("linkedin", "LINKEDIN", "PRO PROFILE", linkedin_mark),
     ("discord", "DISCORD", "AKAYASHUU", lambda x, y, s: icon("discord", x, y, s)),
 ]
