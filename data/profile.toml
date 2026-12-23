@@ -1,0 +1,108 @@
+name = "Akayashuu"
+motto = "Building my way to the moon"
+stack = "TypeScript · Rust · Go · Svelte · PHP"
+place = "France"
+farewell = "See you on the moon."
+
+[[projects]]
+name = "VSK Studio"
+lines = ["The studio behind", "all of this"]
+body = "ringed"
+url = "https://vskstudio.fr"
+
+[[projects]]
+name = "Takt"
+lines = ["Privacy-friendly", "web analytics"]
+body = "pulse"
+url = "https://taktlytics.com"
+
+[[projects]]
+name = "Naht"
+lines = ["Conflict-safe sync", "for Roblox Studio"]
+body = "seam"
+url = "https://naht.dev"
+
+[[projects]]
+name = "EnderBot"
+lines = ["A full RPG", "inside Discord"]
+body = "eye"
+url = "https://ender.gg"
+
+[[projects]]
+name = "Herrscher"
+lines = ["Chat to agents,", "one worktree each"]
+body = "convoy"
+url = "https://github.com/Herrscherd/herrscher"
+
+[[projects]]
+name = "Ganyu"
+lines = ["Discord economy,", "levels and gacha"]
+body = "ganyu"
+url = "https://ganyu.fr"
+
+[[projects]]
+name = "Neublox"
+lines = ["MCP hub for", "creation tools"]
+body = "block"
+url = "https://github.com/vskstudio"
+
+[[projects]]
+name = "Karamon"
+lines = ["Cobblemon server,", "own launcher"]
+body = "capsule"
+url = "https://karamon.fr"
+
+[showcase]
+name = "ii-themes"
+lines = ["{count} animated themes", "for the ii shell on", "Hyprland. This page", "wears two of them."]
+url = "https://github.com/Akayashuu/ii-themes"
+
+[[tools]]
+name = "promethee-linux"
+line = "Promethee, on Linux"
+url = "https://github.com/Akayashuu/promethee-linux"
+
+[[tools]]
+name = "imagebank"
+line = "Generated art store"
+url = "https://github.com/Akayashuu/imagebank"
+
+[[tools]]
+name = "takt-*"
+line = "SDKs, 9 frameworks"
+url = "https://github.com/taktlytics"
+
+[[tools]]
+name = "dctl"
+line = "Discord client in Go"
+url = "https://github.com/Herrscherd/dctl"
+
+[[tools]]
+name = "enderbot-sdk"
+line = "Wiki API, typed"
+url = "https://github.com/ender-gg/enderbot-sdk"
+
+[[tools]]
+name = "everything else"
+line = "All repositories"
+url = "https://github.com/Akayashuu?tab=repositories"
+
+[[contacts]]
+name = "Studio"
+url = "https://vskstudio.fr"
+
+[[contacts]]
+name = "Portfolio"
+url = "https://sauvagel.xyz"
+
+[[contacts]]
+name = "X"
+url = "https://x.com/Akayashuuu"
+
+[[contacts]]
+name = "LinkedIn"
+url = "https://www.linkedin.com/in/l%C3%A9o-sauvage-834703261/"
+
+[[contacts]]
+name = "Discord"
+url = "https://discord.com/users/akayashuu"
