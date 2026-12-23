@@ -8,6 +8,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 GLYPHS = [bytes.fromhex(line) for line in (DATA / "font.txt").read_text().split()]
 DOT = b"\x08"
 SPACE = bytes(3)
+LUMINANCE = np.array([0.3, 0.59, 0.11])
 OUTLINE = [(dx, dy) for dx in range(-1, 3) for dy in range(-1, 3)]
 
 
@@ -30,6 +31,16 @@ def columns_of(character):
 def text_width(value, scale=1, gap=None):
     gap = scale if gap is None else gap
     return sum(len(columns_of(character)) * scale + gap for character in value) - gap
+
+
+def drained(pixels, pallor):
+    grey = np.clip(pixels @ LUMINANCE * 0.85 + 38, 0, 255)[..., None]
+    return (pixels + (grey - pixels) * pallor).astype(np.uint8)
+
+
+def portrait(name, pallor):
+    picture = np.asarray(Image.open(DATA / name).convert("RGBA"))
+    return drained(picture[..., :3], pallor), picture[..., 3] > 0
 
 
 def rgb(colour):
@@ -77,6 +88,10 @@ class Canvas:
             for right, key in enumerate(row):
                 if key in palette:
                     self.rect(x + right, y + down, 1, 1, palette[key])
+
+    def paste(self, x, y, pixels, visible):
+        height, width = visible.shape
+        self.pixels[y : y + height, x : x + width][visible] = pixels[visible]
 
     def image(self, scale):
         return Image.fromarray(self.pixels).resize((self.width * scale, self.height * scale), Image.Resampling.NEAREST)

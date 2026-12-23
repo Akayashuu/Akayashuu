@@ -5,13 +5,14 @@ from PIL import Image, ImageSequence
 
 import bodies
 from black_hole import BlackHole, bayer, scatter
-from pixels import SPRITES, Canvas, rgb, text_width
+from pixels import SPRITES, Canvas, portrait, rgb, text_width
 
 WIDTH = 320
 HALF = WIDTH // 2
 SCALE = 4
 FRAMES = 48
-HEARTS = [(33, 26, 0.0), (1, 22, 0.35), (34, 30, 0.6)]
+PORTRAIT_HEIGHT = 44
+PETALS = [(4, 0.0), (32, 0.35), (34, 0.75)]
 COUNTERS = [("commits", "Commits"), ("prs", "PRs"), ("issues", "Issues"), ("contributed", "Repos a year")]
 SCREEN = (164, 6, 144, 81)
 SCREEN_FRAMES = 9
@@ -86,28 +87,40 @@ class Panels:
         return [canvas.image(SCALE)]
 
     def project(self, project, side):
-        return [self.project_frame(project, side, turn).image(SCALE) for turn in turns()]
+        draw = self.sitter(project["portrait"]) if "portrait" in project else self.planet(project["body"])
+        return [self.project_frame(project, side, turn, draw).image(SCALE) for turn in turns()]
 
-    def project_frame(self, project, side, turn):
+    def project_frame(self, project, side, turn, draw):
         canvas, left = self.tile(side, 50)
-        if project["body"] == "ganyu":
-            self.ganyu(canvas, left, turn)
-        else:
-            bodies.paint(canvas, left + 4, 6, bodies.CELESTIAL[project["body"]](turn), self.ramp)
+        draw(canvas, left, turn)
         canvas.text(left + 45, 7, project["name"], self.skin["ink"], 2, gap=1, room=107)
         for row, line in enumerate(project["lines"]):
             canvas.text(left + 45, 26 + row * 10, line, self.skin["text"], room=107)
         return canvas
 
-    def ganyu(self, canvas, left, turn):
-        blinking = 0.42 < turn < 0.48 or 0.52 < turn < 0.58
-        canvas.sprite(left + 8, 15 + round(0.6 * sway(turn)), SPRITES["ganyu"][blinking], self.skin["ganyu"])
-        canvas.rect(left + 1, 47, HALF - 8, 1, self.skin["edge"])
-        canvas.rect(left, 48, HALF - 6, 2, self.skin["card"])
-        for x, y, delay in HEARTS:
-            rise = (turn + delay) % 1
-            if rise < 0.7:
-                canvas.sprite(left + 4 + x, y - round(rise * 24), SPRITES["heart"][0], self.skin["ganyu"])
+    def planet(self, body):
+        def draw(canvas, left, turn):
+            bodies.paint(canvas, left + 4, 6, bodies.CELESTIAL[body](turn), self.ramp)
+
+        return draw
+
+    def sitter(self, name):
+        pixels, visible = portrait(name, self.skin["pallor"])
+
+        def draw(canvas, left, turn):
+            breath = int(sway(turn) > 0)
+            window = slice(breath, breath + PORTRAIT_HEIGHT)
+            canvas.paste(left + 1, 3, pixels[window], visible[window])
+            canvas.rect(left + 41, 3, 1, PORTRAIT_HEIGHT, self.skin["edge"])
+            self.petals(canvas, left, turn)
+
+        return draw
+
+    def petals(self, canvas, left, turn):
+        for x, delay in PETALS:
+            fall = (turn + delay) % 1
+            drift = round(3 * sway(fall))
+            canvas.rect(left + x + drift, 3 + int(fall * (PORTRAIT_HEIGHT - 1)), 2, 2, self.skin["petal"])
 
     def showcase(self, showcase, gallery):
         frames = []

@@ -5,6 +5,7 @@ ink = "#ffffff"
 text = "#c4c4c4"
 dim = "#858585"
 edge = "#3a3a3a"
+petal = "#ffffff"
 ramp = ["#0a0a0a", "#2a2a2a", "#5c5c5c", "#9a9a9a", "#d8d8d8", "#ffffff"]
 
 [grok.crew]
@@ -16,18 +17,6 @@ s = "#858585"
 d = "#c4c4c4"
 r = "#ffffff"
 
-[grok.ganyu]
-l = "#d2d2d2"
-m = "#8c8c8c"
-d = "#484848"
-s = "#ffffff"
-p = "#d2d2d2"
-k = "#141414"
-b = "#5c5c5c"
-w = "#ffffff"
-r = "#8c8c8c"
-h = "#ffffff"
-
 [singularity]
 pallor = 0.0
 card = "#070403"
@@ -35,6 +24,7 @@ ink = "#fff1e0"
 text = "#d9b8a2"
 dim = "#a87a62"
 edge = "#5a2a18"
+petal = "#ffc4d4"
 ramp = ["#160805", "#4a1a0b", "#a3400f", "#f08030", "#ffc98a", "#fff6e8"]
 
 [singularity.crew]
@@ -45,15 +35,3 @@ g = "#ff9a45"
 s = "#a87a62"
 d = "#d9b8a2"
 r = "#ff9a45"
-
-[singularity.ganyu]
-l = "#ffb0c4"
-m = "#f0608a"
-d = "#982c54"
-s = "#ffeade"
-p = "#ff9c9c"
-k = "#1a0810"
-b = "#4a9fd8"
-w = "#ffffff"
-r = "#e03048"
-h = "#ff7a9c"

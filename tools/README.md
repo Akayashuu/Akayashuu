@@ -8,6 +8,7 @@ Every image of the profile README is drawn by the scripts in this folder, in two
 | the texts, projects and links | [data/profile.toml](../data/profile.toml) |
 | the colours, or add a skin | [data/skins.toml](../data/skins.toml) |
 | the characters | [data/sprites.toml](../data/sprites.toml) |
+| the portrait of Ganyu | [data/ganyu.png](../data/ganyu.png), 40 by 45 pixels |
 | the planets | [bodies.py](bodies.py) |
 
 Then redraw the images, with ii-themes cloned next to this repository:
