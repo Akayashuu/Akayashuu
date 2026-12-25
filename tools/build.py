@@ -7,7 +7,7 @@ from pathlib import Path
 import stats
 from panels import Panels
 from pixels import load
-from readme import compose, slug
+from readme import alone, compose, slug
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -31,7 +31,7 @@ def render_art(skin, panels, profile, gallery):
     for index, project in enumerate(profile["projects"]):
         save(skin, f"project-{slug(project['name'])}", panels.project(project, index % 2))
     for index, tool in enumerate(profile["tools"]):
-        save(skin, f"tool-{slug(tool['name'])}", panels.tool(tool, index % 2))
+        save(skin, f"tool-{slug(tool['name'])}", panels.tool(tool, index % 2, alone(profile["tools"], index)))
     for contact in profile["contacts"]:
         save(skin, f"contact-{slug(contact['name'])}", panels.contact(contact, len(profile["contacts"])))
     own_first = sorted(gallery, key=lambda path: (path.stem != skin, path.stem))

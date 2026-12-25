@@ -147,8 +147,8 @@ class Panels:
         frame.paste(shot.resize((width, height), Image.Resampling.LANCZOS), (x, y))
         return frame
 
-    def tool(self, tool, side):
-        canvas, left = self.tile(side, 30)
+    def tool(self, tool, side, alone=False):
+        canvas, left = (self.card(WIDTH, 30), 4) if alone else self.tile(side, 30)
         canvas.text(left + 8, 7, tool["name"], self.skin["ink"], room=138)
         canvas.text(left + 8, 17, tool["line"], self.skin["dim"], room=138)
         return [canvas.image(SCALE)]

@@ -58,6 +58,11 @@ lines = ["{count} animated themes", "for the ii shell on", "Hyprland. This page"
 url = "https://github.com/Akayashuu/ii-themes"
 
 [[tools]]
+name = "gewebe"
+line = "HTML UIs, no browser"
+url = "https://github.com/Akayashuu/gewebe"
+
+[[tools]]
 name = "promethee-linux"
 line = "Promethee, on Linux"
 url = "https://github.com/Akayashuu/promethee-linux"
